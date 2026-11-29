@@ -24,7 +24,7 @@ The oblique forms also introduce some alternate characters.
 
 ## Version
 
-This is version 2.5.0 of the Rootiest Iosevka font, built with
+This is version 2.6.0 of the Rootiest Iosevka font, built with
 [Iosevka](https://github.com/be5invis/Iosevka) 33.1.0 and patched with
 [Nerd Fonts](https://github.com/ryanoasis/nerd-fonts) 3.3.0.
 
