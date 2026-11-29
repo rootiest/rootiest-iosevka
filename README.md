@@ -42,7 +42,7 @@ This repository holds only the source, so cloning it is quick.
 | `RootiestIosevka-TTF` | All 189 styles as hinted TTF |
 | `RootiestIosevka-TTF-Unhinted` | All 189 styles as unhinted TTF |
 | `RootiestIosevka-TTC` | All styles as 9 TTC collections, one per weight |
-| `RootiestIosevka-NerdFont` | All styles patched with Nerd Font icons |
+| `RootiestIosevka-NerdFont` | All styles patched with the complete Nerd Font icon set |
 | `RootiestIosevka-NerdFont-TTC` | The Nerd Font styles as TTC collections |
 | `RootiestIosevka-WOFF2` | Web fonts with a ready-made CSS file |
 | `RootiestIosevka-WOFF2-Unhinted` | Unhinted web fonts with CSS |
@@ -114,6 +114,7 @@ authenticated `gh` for releasing.
 
 ```bash
 ./build.sh                # build every format into dist/ (takes hours)
+./build.sh --nerd         # redo only the Nerd Font patch and its TTCs
 ./release.sh --dry-run    # package dist/ into .build/release/
 ./release.sh              # package and publish a GitHub release
 ```
