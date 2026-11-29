@@ -4,7 +4,8 @@
 #   ./release.sh            package and publish v$FONT_VERSION
 #   ./release.sh --dry-run  package only, into .build/release/
 #
-# Run ./build.sh first. Needs: tar, xz, sha256sum, gh (logged in).
+# Run ./build.sh first and commit any source changes. Needs: tar, xz, zip,
+# sha256sum, gh (logged in) and push access to the Gitea origin.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -71,5 +72,9 @@ NOTES="Rootiest Iosevka $FONT_VERSION, built from Iosevka $IOSEVKA_VERSION and p
 
 See the README for which package to download and how to install it."
 
-gh release create "$TAG" --repo "$GITHUB_REPO" --title "Rootiest Iosevka $FONT_VERSION" \
-	--notes "$NOTES" "$STAGE"/*
+# Tag on Gitea first: its push mirror deletes GitHub refs that Gitea lacks
+git -C "$ROOT" tag "$TAG" 2>/dev/null || true
+git -C "$ROOT" push origin "$TAG"
+
+gh release create "$TAG" --repo "$GITHUB_REPO" --target main \
+	--title "Rootiest Iosevka $FONT_VERSION" --notes "$NOTES" "$STAGE"/*
